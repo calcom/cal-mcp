@@ -27,6 +27,7 @@
   "scripts": {
     "build": "tsc",
     "dev": "tsx watch src/mcp.ts",
+    "start": "npm run build && node dist/mcp.js",
     "inspect": "npm run build && npx @modelcontextprotocol/inspector node dist/index.js"
   },
   "dependencies": {
