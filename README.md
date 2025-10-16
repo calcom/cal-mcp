@@ -36,6 +36,35 @@ Installation will vary depending on your client, but in most cases you'll need t
 }
 ```
 
+### Streamable HTTP transport (optional)
+
+This server also exposes an HTTP transport using the MCP Streamable HTTP spec. Keep the stdio CLI entry as-is; use HTTP when you want to connect over a URL.
+
+- Endpoint: `GET/POST /mcp` (default path; configurable with `MCP_PATH`)
+- Port: `PORT` env (default `3000`)
+- Auth header (required): send either
+  - `Authorization: Bearer <CAL_API_KEY>`
+  - or `x-cal-api-key: <CAL_API_KEY>` (or `x-api-key`)
+
+Run locally (no build step):
+
+```bash
+PORT=3000 MCP_PATH=/mcp npm run dev
+```
+
+Connect with MCP Inspector:
+
+1. Open the Inspector.
+2. Transport: Streamable HTTP
+3. Server URL: `http://localhost:3000/mcp`
+4. Headers:
+   - `Authorization: Bearer <CAL_API_KEY>`
+   - Inspector handles required `Accept` headers automatically.
+
+Notes:
+- The server manages sessions per `mcp-session-id`. Your client should reuse this header automatically after initialization.
+- If you see “Server not initialized,” ensure your client reuses the same `mcp-session-id` for follow-up requests.
+
 ## Features
 
 This project supports tools for **all** Cal.com API endpoints by setting the `--all-tools` flags`. It also supports some prompt **workflows** tested in Cursor which allow you to quickstart Cal.com applications.
