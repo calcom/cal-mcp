@@ -26,6 +26,7 @@
   ],
   "scripts": {
     "build": "tsc",
+    "check:schemas": "npm run build && node scripts/check-tool-schemas.mjs",
     "inspect": "npm run build && npx @modelcontextprotocol/inspector node dist/index.js"
   },
   "dependencies": {

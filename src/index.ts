@@ -4,6 +4,7 @@ import type { APITool } from "@buildwithlayer/openapi-to-tools/types.js";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { config } from "./config.js";
+import { inlineToolsDefinitionRefs } from "./schema.js";
 import { tools } from "./tools.js";
 
 const server = new McpServer(
@@ -28,6 +29,8 @@ if (!(process.argv.includes("--all-tools") || process.argv.includes("-a"))) {
     config.defaultTools.includes(tool.name),
   );
 }
+
+workingTools = inlineToolsDefinitionRefs(workingTools);
 
 addAPITools(server, workingTools as APITool[], {
   Authorization: process.env.CAL_API_KEY,
