@@ -30,7 +30,11 @@ if (!(process.argv.includes("--all-tools") || process.argv.includes("-a"))) {
 }
 
 addAPITools(server, workingTools as APITool[], {
-  Authorization: process.env.CAL_API_KEY,
+  Authorization: process.env.CAL_API_KEY?.startsWith("Bearer ")
+    ? process.env.CAL_API_KEY
+    : process.env.CAL_API_KEY
+    ? `Bearer ${process.env.CAL_API_KEY}`
+    : undefined,
 });
 
 const transport = new StdioServerTransport();
